@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本草之苑 · The Garden of Materia Medica</title>
+  <style>
+    body {margin:0;font-family:"SimSun","Noto Serif",serif;background:#f6f2e7;color:#2c2c2c;}
+    header {background:linear-gradient(to right,#b03030,#7a2d2d);color:white;text-align:center;padding:20px;font-size:1.8em;}
+    nav {background:#e8dfd0;display:flex;justify-content:center;gap:20px;padding:12px;border-bottom:2px solid #c7b89a;}
+    .container {max-width:900px;margin:auto;padding:40px 20px;}
+    h2 {color:#7a2d2d;border-left:5px solid #b03030;padding-left:10px;}
+    .chat-box {border:1px solid #c7b89a;padding:10px;height:300px;overflow-y:auto;background:#fffaf5;border-radius:10px;margin-top:10px;}
+    .chat-input {width:100%;padding:10px;border:1px solid #b0a48a;border-radius:5px;margin-top:10px;}
+    button {background:#b03030;color:white;border:none;padding:8px 16px;border-radius:5px;cursor:pointer;margin-top:10px;}
+    button:hover {background:#902626;}
+  </style>
+</head>
+<body>
+  <header>本草之苑 · The Garden of Materia Medica</header>
+  <nav><a href="#home">首页</a><a href="#consult">AI问诊</a></nav>
+  <div class="container" id="home"><h2>欢迎来到本草之苑</h2>
+    <p>中医讲究天人合一，强调整体平衡与顺应自然。本网站旨在传播传统中医智慧，结合现代医学理念，为您提供健康养生参考。</p></div>
+  <div class="container" id="consult"><h2>AI中医问诊</h2>
+    <div class="chat-box" id="chatBox"><p><b>AI中医顾问：</b> 你好，我是你的虚拟中医顾问，请描述你的症状或想了解的健康话题。</p></div>
+    <input id="chatInput" class="chat-input" placeholder="请输入您的问题..."/><button onclick="sendMessage()">发送</button></div>
+  <script>
+    async function sendMessage(){const i=document.getElementById('chatInput');const b=document.getElementById('chatBox');const t=i.value.trim();if(!t)return;const u=document.createElement('p');u.innerHTML='<b>你：</b> '+t;b.appendChild(u);i.value='';const a=document.createElement('p');a.innerHTML='<b>AI中医顾问：</b> 正在思考中……';b.appendChild(a);b.scrollTop=b.scrollHeight;const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:t})});const d=await r.json();a.innerHTML='<b>AI中医顾问：</b> '+d.answer;b.scrollTop=b.scrollHeight;}
+  </script>
+</body>
+</html>
